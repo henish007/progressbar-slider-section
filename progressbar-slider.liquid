@@ -1,0 +1,323 @@
+<style>
+  .core-values-section{
+    background: #ECE5DC;
+    padding: 120px 0;
+    margin-block: 32px 18px;
+  }
+  .core-values-section .core-values-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 80px;
+    align-items: center;
+    max-width: 1525px;
+  }
+  .core-values-section .core-values-image{
+    flex: 0 0 55%;
+  }
+  .core-values-image img {
+    border-radius: 25px;
+    width: 100%;
+    height: auto;
+  }
+  .core-values-section .core-values-content {
+    flex: 1;
+  }
+  .core-values-content h2 {
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  .core-values-subheading {
+    font-size: 18px;
+    margin: 0 0 60px;
+    color: #333333CC;
+    letter-spacing: 0;
+    line-height: 140%;
+  }
+  .core-values-list .core-value-item {
+    position: relative;
+  }
+  .core-values-section .line{
+    display: block;
+    height: 100px;
+    width: 1px;
+    background: #33333333;
+    margin-inline: 14px;
+    margin-bottom: 8px;
+  }
+  .core-values-section .core-values-list{
+    margin-top: 60px;
+  }
+  .core-values-section .value-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 30px 0;
+    cursor: pointer;
+  }
+   .core-values-section .value-header h4{
+      font-size: 24px;
+      font-family: MADE Mirage;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #333333;
+      line-height: 120%;
+      margin: 0;
+   }
+  .core-values-section .value-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #333333CC;
+    line-height: 150%;
+    letter-spacing: 0;
+    display: none;
+  }
+
+  .core-value-item.active .value-desc {
+    display: block;
+  }
+
+  .core-values-list .progress-bar {
+    width: 100%;
+    height: 1px;
+    background: #33333333;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .core-values-list .progress {
+    height: 100%;
+    width: 0%;
+    background-color: #333;
+    transition: width 8s linear;
+    display: block;
+  }
+  @media (max-width: 1440px){
+    .core-values-section{
+      padding: 90px 0;
+    }
+    .core-values-section .core-values-list {
+      margin-top: 20px;
+    }
+    .core-values-subheading{
+      margin: 0 0 40px;
+    }
+    .core-values-section .value-header{
+      padding: 25px 0;
+    }
+  }
+  @media (max-width: 1279px){
+    .core-values-section .core-values-wrapper{
+      gap: 50px;
+    }
+    .core-values-section .line,.core-values-section .line+img{
+      display: none;
+    }
+    .core-values-subheading {
+      margin: 0 0 10px;
+    }
+    .core-values-section .value-header h4{
+      font-size: 22px;
+    }
+    .core-values-section .value-header {
+      padding: 20px 0;
+    }
+    .core-values-section {
+      padding: 60px 0;
+    }
+    .core-values-subheading{
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 768px){
+    .core-values-section{
+      margin-block: 12px 10px;
+      padding: 40px 0;
+    }
+    .core-values-section .core-values-wrapper{
+      flex-direction: column;
+    }
+    .core-values-section .core-values-image{
+      display: none;
+    }
+    .core-values-subheading {
+      margin: 0 0 20px;
+    }
+    .core-values-section .value-header {
+      padding: 15px 0;
+    }
+    .core-values-section .core-values-list {
+      margin-top: 15px;
+    }
+    .core-values-section .value-header img{
+        width: 54px;
+        height: 54px;
+    }
+    .core-values-section .value-header h4 {
+        font-size: 20px;
+    }
+    .core-values-section .value-desc{
+      margin-top: 5px;
+    }
+  }
+</style>
+
+<div class="core-values-section">
+  <div class="page-width core-values-wrapper">
+    <div class="core-values-image">
+      {% if section.settings.image %}
+        <img src="{{ section.settings.image | image_url }}" alt="Core Values Image" class="desktop-only">
+      {% endif %}
+    </div>
+
+    <div class="core-values-content">
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="core-values-subheading">{{ section.settings.subheading }}</p>
+      {% if section.settings.mbl_image %}
+        <img src="{{ section.settings.mbl_image | image_url }}" alt="Core Values Image" class="mobile-only">
+      {% endif %}
+      <div class="line"></div>
+      <img src="https://cdn.shopify.com/s/files/1/0588/0260/2097/files/Mask_group_7.png?v=1750768320" width="30" height="30">
+      <div class="core-values-list">
+        {% for block in section.blocks %}
+          <div class="core-value-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+            <div class="value-header">
+              {% if block.settings.icon %}
+                <img class="value-icon" src="{{ block.settings.icon | image_url }}" alt="{{ block.settings.title }}">
+              {% endif %}
+              <div class="value-content">
+                <h4>{{ block.settings.title }}</h4>
+                <div class="value-desc">{{ block.settings.description }}</div>
+              </div>
+            </div>
+            <div class="progress-bar"><div class="progress"></div></div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const items = document.querySelectorAll('.core-value-item');
+    let current = 0;
+    let interval;
+
+    function activateItem(index) {
+      items.forEach((el, i) => {
+        el.classList.remove('active');
+        const progress = el.querySelector('.progress');
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
+        void progress.offsetWidth;
+        progress.style.transition = 'width 8s linear';
+      });
+
+      const activeItem = items[index];
+      activeItem.classList.add('active');
+      const progress = activeItem.querySelector('.progress');
+      progress.style.width = '100%';
+
+      current = index;
+    }
+
+    function nextItem() {
+      const nextIndex = (current + 1) % items.length;
+      activateItem(nextIndex);
+    }
+
+    function startCycle() {
+      interval = setInterval(() => {
+        nextItem();
+      }, 8000);
+    }
+
+    function stopCycle() {
+      clearInterval(interval);
+    }
+
+    // STEP 1: Activate the first block on page load
+    activateItem(0);
+
+    // STEP 2: Wait 5 seconds, then activate the next block and start cycling from there
+    setTimeout(() => {
+      nextItem();
+      startCycle(); // start loop AFTER moving to the 2nd item
+    }, 8000);
+
+    // STEP 3: If user clicks, move to that item, reset timing
+    items.forEach((el, index) => {
+      el.addEventListener('click', () => {
+        stopCycle();
+        activateItem(index);
+        startCycle();
+      });
+    });
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "Core Values Slider",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Side Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mbl_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Core Values"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Revny isn’t just a supplement. It’s a wellness revolution, tailored for women who want answers—not bandaids."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Core Value",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Holistic Approach"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "We nurture women’s wellness through a balanced, whole-body perspective, recognizing the interconnectedness of mind, body, and spirit."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Core Values Slider",
+      "blocks": [
+        { "type": "value" },
+        { "type": "value" },
+        { "type": "value" }
+      ]
+    }
+  ]
+}
+{% endschema %}
